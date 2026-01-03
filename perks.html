@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perks Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:linear-gradient(135deg,#ffffff,#e0f2fe);
+  width:375px;
+  margin:0 auto;
+  padding:20px;
+  color:#333;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.header h1{
+  font-size:22px;
+  color:#1a73e8;
+}
+.badge{
+  font-size:12px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:16px;
+  background:#e8f5e8;
+  color:#2e7d32;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+/* SUMMARY */
+.summary h2{
+  font-size:18px;
+  margin-bottom:6px;
+}
+.summary p{
+  font-size:13px;
+  color:#666;
+}
+.total{
+  font-size:28px;
+  font-weight:700;
+  color:#1a73e8;
+  margin-top:10px;
+}
+
+/* PERK LIST */
+.perk{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border-radius:16px;
+  margin-bottom:10px;
+  background:linear-gradient(135deg,#ffffff,#e3f2fd);
+  border:2px solid #1a73e8;
+}
+.perk-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1a73e8,#42a5f5);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+.perk-text{
+  flex:1;
+  font-size:14px;
+  font-weight:600;
+}
+.perk-value{
+  font-size:12px;
+  font-weight:600;
+  color:#2e7d32;
+}
+
+/* ACTION HUB */
+.action-card h3{
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.action-btn{
+  display:block;
+  padding:16px;
+  border-radius:18px;
+  margin-bottom:12px;
+  background:linear-gradient(135deg,#1a73e8,#42a5f5);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+}
+.action-btn span{
+  display:block;
+  font-size:12px;
+  opacity:.9;
+  margin-top:4px;
+}
+
+.action-btn.secondary{
+  background:#e3f2fd;
+  color:#1a73e8;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#666;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Perks Dashboard</h1>
+  <div class="badge">Active</div>
+</div>
+
+<!-- SUMMARY -->
+<div class="card summary">
+  <h2>Your Smart Perks</h2>
+  <p>Activated based on your preferences</p>
+  <div class="total" id="total">Rp 0</div>
+</div>
+
+<!-- PERKS LIST -->
+<div class="card">
+  <h3 style="font-size:16px;margin-bottom:12px;">Activated Perks</h3>
+  <div id="perkList"></div>
+</div>
+
+<!-- ACTION HUB -->
+<div class="card action-card">
+  <h3>What would you like to do next?</h3>
+
+  <a href="reschedule.html" class="action-btn">
+    🔄 Quick Reschedule
+    <span>Change schedule or request refund easily</span>
+  </a>
+
+  <a href="community.html" class="action-btn secondary">
+    👥 Community Sharing
+    <span>Share experience & earn reward points</span>
+  </a>
+</div>
+
+<div class="footer">
+  Loyalty Smart Perks · AI-powered travel experience
+</div>
+
+<script>
+const perks = JSON.parse(localStorage.getItem("selectedPerks")) || [];
+const perkList = document.getElementById("perkList");
+const totalEl = document.getElementById("total");
+
+let total = 0;
+
+if(perks.length === 0){
+  perkList.innerHTML = "<p style='font-size:13px;color:#999'>No perks selected</p>";
+}else{
+  perks.forEach(p=>{
+    total += p.value;
+    perkList.innerHTML += `
+      <div class="perk">
+        <div class="perk-icon">${p.icon}</div>
+        <div class="perk-text">${p.name}</div>
+        <div class="perk-value">+Rp ${p.value.toLocaleString("id-ID")}</div>
+      </div>
+    `;
+  });
+}
+
+totalEl.innerText = "Rp " + total.toLocaleString("id-ID");
+</script>
+
+</body>
+</html>

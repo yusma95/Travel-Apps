@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Reschedule Hub</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  width:375px;margin:0 auto;
+  background:linear-gradient(135deg,#ffffff,#e3f2fd);
+  color:#1f2937;
+}
+
+/* HEADER */
+.header{
+  padding:22px;
+  background:linear-gradient(135deg,#1a73e8,#42a5f5);
+  color:white;
+  border-radius:0 0 26px 26px;
+}
+.header h1{font-size:22px}
+.header p{font-size:13px;margin-top:6px;opacity:.9}
+
+/* CONTENT */
+.content{padding:20px}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:20px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 6px 18px rgba(26,115,232,.15);
+}
+
+/* STATUS */
+.status{
+  display:flex;justify-content:space-between;
+  font-size:13px;margin-top:8px
+}
+.track{
+  display:flex;justify-content:space-between;margin-top:12px
+}
+.step{
+  text-align:center;font-size:11px;flex:1;color:#9ca3af
+}
+.step.active{color:#1a73e8;font-weight:600}
+
+/* ACTION */
+.btn{
+  width:100%;padding:14px;border:none;
+  border-radius:24px;font-size:15px;
+  font-weight:600;margin-top:10px
+}
+.primary{
+  background:linear-gradient(135deg,#1a73e8,#42a5f5);
+  color:white
+}
+.secondary{
+  background:#f1f5f9;color:#1f2937
+}
+
+/* FOOTER */
+.footer{
+  display:flex;justify-content:space-around;
+  padding:14px 0;margin-top:20px;
+  border-top:1px solid #e5e7eb;background:white
+}
+.footer a{text-decoration:none;font-size:13px;color:#6b7280}
+.footer a.active{color:#1a73e8;font-weight:600}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Quick Reschedule Hub</h1>
+  <p>Reschedule without stress</p>
+</div>
+
+<div class="content">
+
+  <div class="card">
+    <strong>Bali – Hotel Stay</strong>
+    <div class="status">
+      <span>Status tiket</span>
+      <span>Eligible</span>
+    </div>
+
+    <div class="status">
+      <span>Estimasi refund</span>
+      <span>3–5 hari kerja</span>
+    </div>
+
+    <div class="track">
+      <div class="step active">Submitted</div>
+      <div class="step active">Processing</div>
+      <div class="step">Completed</div>
+    </div>
+  </div>
+
+  <button class="btn primary">Ubah Jadwal</button>
+  <button class="btn secondary">Ajukan Refund</button>
+  <button class="btn secondary">Chat Support</button>
+
+</div>
+
+<div class="footer">
+  <a href="loyalty-smart.html">Home</a>
+  <a href="Community.html">Community</a>
+  <a href="Reschedule.html" class="active">Reschedule</a>
+  <a href="#">Profile</a>
+</div>
+
+</body>
+</html>
